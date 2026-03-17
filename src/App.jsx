@@ -2,27 +2,21 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-// import Counter from './Counter.jsx'
-// import Recipes from './Recipes.jsx'
-import TodoList from './TodoList'
-import UseRef from './useRef'
-import { MyContext } from "./MyContext";
-import A from './A'
+import Header from './header.jsx'
+import Hero from './hero.jsx'
+import Features from './features.jsx'
+import Footer from './footer.jsx'
 
 function App() {
-  const [count,setCount] = useState(100)
+  const [count, setCount] = useState(0)
+
   return (
-    <MyContext.Provider value={[count,setCount]}>
-      <div className="mybox">
-        <h1 className="bg-dark text-light">Hello,   count:{count}</h1>
-        <button onClick={()=>{setCount(count+1)}}>Inc</button>
-        {/* <TodoList></TodoList> */}
-        {/* <Counter ></Counter> */}
-        {/* <Recipes></Recipes> */}
-        {/* <UseRef></UseRef> */}
-        <A></A>
+    <div>
+      <Header></Header>
+      <Hero></Hero>
+      <Features></Features>
+      <Footer></Footer>
     </div>
-    </MyContext.Provider>
   )
 }
 
