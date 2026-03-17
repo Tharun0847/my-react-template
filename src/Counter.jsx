@@ -1,10 +1,13 @@
-import React from 'react'
-function Counter() {
-    const [count,upcont] = React.useState(0)
-    return (
-        <div className="mybox">
-            <h1>Counter:{count}</h1>
-        </div>
-    )
+import { connect } from "react-redux";
+function Counter(props) {
+//   console.log(props);
+  return (
+    <div className="mybox">
+      <h1>Counter:{props.counterReducer.count}</h1>
+      <button onClick={() => {props.dispatch({ type: "INC" })}}>Increment</button>
+      <button onClick={() => {props.dispatch({ type: "DEC" })}}>Decrement</button>
+    </div>
+  );
 }
-export default Counter
+
+export default connect((store) => store)(Counter);

@@ -1,42 +1,25 @@
-import React from 'react'
-import Todo from './Todo'
-function TodoList() {
-    const [todos, setTodos] = React.useState(['pay bills','goto goa'])
-    var i1=""
+import React, { useEffect, useState } from "react";
+import { connect } from "react-redux";
 
-    function handleAddTodo(){
-        setTodos([...todos, i1])
-    }
-
-    const handleDelTodo = React.useCallback((ind)=>{
-        // var temp = todos
-        // temp.splice(ind, 1)
-        // setTodos([...temp])
-
-        // setTodos(todos.filter((t,i)=> i !== ind))
-
-        setTodos((cs)=>{
-            cs.splice(ind,1)
-            console.log(cs)
-            return [...cs]
-        })
-    },[])
-    React.useEffect(() => {
-        document.getElementById("d1").focus();
-    }, []);
-
-    return(
-        <div className="mybox">
-            <input id="d1" type="text" onChange={(ev)=>{i1=ev.target.value}}/>
-            <button onClick={handleAddTodo}>AddTodo</button>
-            <ul className="list-unstyled p-2">
-                {
-                    todos.map((t,i)=>{
-                        return <Todo t={t} DelTodo={handleDelTodo} ind={i} key={t}></Todo>
-                    })
-                }
-            </ul>
-        </div>
-    )
+function Todolist(props) {
+  const [ntd, setNtd] = useState("");
+  return (
+    <div className="mybox">
+      <h1>Todolist</h1>
+      <input type="text" onChange={(e) => {setNtd(e.target.value)}}/>
+      <button onClick={() => {props.dispatch({ type: "ADDTODO", payload: ntd })}}>Add Todo</button>
+      <ul>
+        {props.todoReducer.todos.map((todo, i) => {
+          return (
+            <li key={todo}>
+              {todo}
+              <button onClick={() => {props.dispatch({ type: "DELETETODO", payload: i })}}>Delete</button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
-export default TodoList;
+
+export default connect((store) => store)(Todolist);
