@@ -1,10 +1,13 @@
-import React from 'react'
+import {useCounter} from './hooks/useCounter'
+
 function Counter() {
-    const [count,upcont] = React.useState(0)
-    return (
+    const [count,Inc,Dec] = useCounter();
+    return(
         <div className="mybox">
-            <h1>Counter:{count}</h1>
+            <h2>Count: {count}</h2>
+            <button onClick={()=>{Inc()}}>Inc</button>
+            <button onClick={()=>{Dec()}}>Dec</button>
         </div>
     )
 }
-export default Counter
+export default Counter;
