@@ -1,22 +1,31 @@
-import React from 'react'
+import React from "react";
+import { Link, Outlet } from "react-router-dom";
 function Recipes() {
-    const [recipe,setRecipes] = React.useState([]);
-    React.useEffect(()=>{
-        fetch("https://dummyjson.com/recipes")
-            .then((res)=> res.json())
-            .then((data)=>{
-            console.log(data)
-            setRecipes([...data.recipes])
-        })
-    },[])
-    return(
-        <div className="mybox">
-                {
-                    recipe.map((r)=>{
-                        return <li>{r.name}</li>
-                    })
-                }
-        </div>
-    )
+  const [recipes, setrecipes] = React.useState([]);
+  React.useEffect(() => {
+    fetch("https://dummyjson.com/recipes")
+      .then((res) => res.json())
+      .then((data) => {
+        setrecipes([...data.recipes]);
+      });
+  }, []);
+
+  return (
+    <div className="mybox d-flex">
+      <ul>
+        {recipes?.map((p) => {
+          return (
+            <li>
+              <Link to={`/recipes/${p.id}`}>{p.name}</Link>
+            </li>
+          );
+        })}
+      </ul>
+      <div>
+        <Outlet></Outlet>
+      </div>
+    </div>
+  );
 }
+
 export default Recipes;

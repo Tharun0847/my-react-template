@@ -1,28 +1,23 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-// import Counter from './Counter.jsx'
-// import Recipes from './Recipes.jsx'
-import TodoList from './TodoList'
-import UseRef from './useRef'
-import { MyContext } from "./MyContext";
-import A from './A'
+import {Link, Outlet} from 'react-router-dom'
 
 function App() {
-  const [count,setCount] = useState(100)
+  const [count, setCount] = useState(0)
+
   return (
-    <MyContext.Provider value={[count,setCount]}>
-      <div className="mybox">
-        <h1 className="bg-dark text-light">Hello,   count:{count}</h1>
-        <button onClick={()=>{setCount(count+1)}}>Inc</button>
-        {/* <TodoList></TodoList> */}
-        {/* <Counter ></Counter> */}
-        {/* <Recipes></Recipes> */}
-        {/* <UseRef></UseRef> */}
-        <A></A>
+    <div className="mybox">
+      <h1 className="mybox">Hello</h1>
+      <Link to='/CounterUseReducer'>Counter</Link>
+      <br/>
+      <Link to='/TodoListUseReducer'>TodoList</Link>
+      {/* <br/>
+      <Link to='/Products'>Products</Link>
+      <br/>
+      <Link to='/Recipes'>Recipes</Link>
+      <br/> */}
+      <Outlet></Outlet>
     </div>
-    </MyContext.Provider>
   )
 }
 
