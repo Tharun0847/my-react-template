@@ -1,6 +1,6 @@
-import Counter from "./Counter";
-import Products from "./Products";
-import Todolist from "./Todolist";
+import Counter from "./features/counter/Counter";
+import Todolist from "./features/todolist/Todolist";
+import Likesdislikes from "./features/likesdislikes/Likesdislikes";
 
 function App() {
   return (
@@ -10,7 +10,7 @@ function App() {
       </h1>
       <Counter></Counter>
       <Todolist></Todolist>
-      <Products></Products>
+      <Likesdislikes></Likesdislikes>
     </div>
   );
 }
