@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+                body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* height: 60vh; */
+            margin: 10px 0;
+        }
+
+        form{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input{
+            padding: 8px;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        button{
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]{
+            background-color: #667eea;
+            color: white;
+        }
+
+        button[type="submit"]:hover{
+            background-color: #5a67d8;
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+            width: 300px;
+            /* background: white;
+            border-radius: 8px; */
+        }
+
+        li{
+            background: white;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+
+        li button:first-of-type{
+            background-color: #48bb78;
+            color: white;
+        }
+
+        li button:first-of-type:hover{
+            background-color: #38a169;
+        }
+
+        li button:last-of-type{
+            background-color: #f56565;
+            color: white;
+        }
+
+        li button:last-of-type:disabled{
+            background-color: #ccc;
+            /* cursor: not-allowed; */
+        }
+
+        #heading {
+            margin-bottom: -5px;
+        }
+
+        fieldset{
+            border: none;
+            
+        }
+
+        ul li button{
+            margin-left:10px;
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- <form id="tform">
+        <fieldset>
+            <legend><b>Add Your Todo</b>s</legend>
+            <input type="text" name="title" id="title"><br>
+            <input type="text" name="status" id="status"><br>
+            <button type="submit">Add Todo</button>
+        </fieldset>
+    </form> -->
+     <form onsubmit="AddTodo(event)">
+        <fieldset>
+            <legend><b>Add Your Todo</b>s</legend>
+            <input type="text" name="title" id="title"><br>
+            <!-- <input type="text" name="status" id="status"><br> -->
+            <button>Add Todo</button>
+        </fieldset>
+    </form>
+    <h3 id="heading" style="display:none">TODOS</h3>
+    <ul id="toli">
+        
+    </ul>
+    <script>
+        function getTodos(){
+            fetch("http://localhost:3000/todos",{
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                var list = document.getElementById("toli")
+                var heading = document.getElementById("heading")
+                if(data.length > 0){
+                    heading.style.display = "block"
+                }
+                data.forEach(function(a){
+                    var li = document.createElement("li")
+                    var span = document.createElement("span")
+                    span.innerText = a.title
+                    li.appendChild(span)
+                    // li.innerText=a.title;
+
+                    var b1 = document.createElement("button")
+                    b1.innerText="Done"
+                    var b2 = document.createElement("button")
+                    b2.innerText="Delete"
+                    b2.disabled=true
+
+                    let act = false
+                    b1.onclick = function(){
+                        // if(act){
+                        //     b2.disabled=true
+                        //     b1.innerText="Done"
+                        //     li.style.textDecoration = "none"
+                        //     act=false
+                        // }
+                        // else{
+                        //     b2.disabled=false
+                        //     b1.innerText="UnDone"
+                        //     li.style.textDecoration = "line-through"
+                        //     act=true
+                        // }
+                        const isCompleted = span.style.textDecoration === "line-through";
+                        span.style.textDecoration = isCompleted ? "none" : "line-through";
+                        b1.innerText = isCompleted ? "Done" : "UnDone";
+                        b2.disabled = isCompleted;
+                    }
+                    let i = a.id;
+                    b2.onclick = function(){
+                        fetch("http://localhost:3000/todos/"+i,{
+                            method: "DELETE",
+                            headers: {
+                                "Content-Type": "application/json"
+                            }
+                        })
+                        .then(() =>{
+                            getTodos();
+                        })
+                    }
+
+                    li.appendChild(b1)
+                    li.appendChild(b2)
+                    list.appendChild(li)
+                })
+            })
+        }
+
+        function AddTodo(ev){
+            ev.preventDefault();
+            if(document.getElementById("title").value===""){
+                return;
+            }
+            fetch("http://localhost:3000/todos",{
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: document.getElementById("title").value,
+                    // status: document.getElementById("status").value
+                })
+            }) 
+            .then(res =>res.json())
+            .then(data => {
+                getTodos();
+            })
+        }
+
+        getTodos();
+    </script>
+</body>
+</html>
