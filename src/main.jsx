@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "./index.css";
 import './App.css';
@@ -13,12 +13,20 @@ import Likesdislikes from "./features/likesdislikes/Likesdislikes.jsx";
 import Comments from "./features/comments/Comments.jsx";
 import Products from "./features/products/Products.jsx";
 import Recipes from "./features/recipes/Recipes.jsx";
+import MyOrders from "./features/products/MyOrders.jsx";
+import Login from "./component/Login.jsx";
+import Signup from "./component/Signup.jsx";
+import { AuthProvider } from "./context/AuthContext.jsx";
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <App></App>,
     children: [
+      {
+        index: true,
+        element: <Navigate to="/login" replace />
+      },
       {
         path: "/counter",
         element: <Counter></Counter>
@@ -40,8 +48,20 @@ const router = createBrowserRouter([
         element: <Products></Products>
       },
       {
+        path: "/myorders",
+        element: <MyOrders></MyOrders>
+      },
+      {
         path: "/recipes",
         element: <Recipes></Recipes>
+      },
+      {
+        path: "/login",
+        element: <Login></Login>
+      },
+      {
+        path: "/signup",
+        element: <Signup></Signup>
       }
     ],
   },
@@ -49,6 +69,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>
-    <RouterProvider router={router}></RouterProvider>
+    <AuthProvider>
+      <RouterProvider router={router}></RouterProvider>
+    </AuthProvider>
   </Provider>
 );
